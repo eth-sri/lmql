@@ -425,6 +425,10 @@ class PromptClauseTransformation(FunctionCallTransformation):
             return constant
     
         # transform expressions embedded in f-strings
+        # a trailing quote would terminate the triple-quoted string early
+        # (four quotes in a row); escape it (see issue #324)
+        if compiled_qstring.endswith('"'):
+            compiled_qstring = compiled_qstring[:-1] + '\\"'
         qstring_as_fstring: ast.JoinedStr = ast.parse(f'f"""{compiled_qstring}"""').body[0].value
         function_call_transformer = FunctionCallTransformation()
         qstring_as_fstring.values = [function_call_transformer.visit(v) for v in qstring_as_fstring.values]
