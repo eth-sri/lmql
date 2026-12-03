@@ -25,6 +25,12 @@ test_hello_oneline = lmql.F("Say 'this is a test': [RESPONSE]", "len(TOKENS(RESP
 
 # test_davinci_says_it = lmql.F("Say 'this is a test': [RESPONSE]", model="openai/text-davinci-003")
 
+@lmql.query
+def test_trailing_escaped_quote():
+    '''lmql
+    "123=\"x\""
+    '''
+
 @lmql.query(decoder="argmax", model=lmql.model("random", seed=123))
 def test_with_inline_import():
     '''lmql
